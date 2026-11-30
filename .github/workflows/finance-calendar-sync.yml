@@ -1,0 +1,51 @@
+name: Synchronise payment calendar into Mavis Knowledge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/finance-calendar-sync.yml'
+      - 'scripts/sync_finance_calendar.py'
+      - 'sources/finance-calendar.json'
+      - 'tools/requirements-rex-sync.txt'
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finance-calendar-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the read-only synchroniser dependencies
+        run: pip install -r tools/requirements-rex-sync.txt
+      - name: Update changed or new financial calendar tabs
+        env:
+          # This read-only account is deliberately granted access only to
+          # approved Mavis sources; no write scopes are requested by the code.
+          REX_GOOGLE_SERVICE_ACCOUNT: ${{ secrets.REX_GOOGLE_SERVICE_ACCOUNT }}
+        run: python scripts/sync_finance_calendar.py
+      - name: Commit verified financial-source updates
+        run: |
+          if git diff --quiet; then
+            echo "No financial source changes."
+            exit 0
+          fi
+          git config user.name "mavis-finance-sync[bot]"
+          git config user.email "mavis-finance-sync[bot]@users.noreply.github.com"
+          git add "99 INBOX/Финансы/Автосинхронизация" .mavis-ai/source-state/finance-calendar.json
+          git commit -m "sync: update payment calendar snapshots"
+          git push

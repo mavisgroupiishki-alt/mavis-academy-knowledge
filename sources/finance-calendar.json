@@ -1,0 +1,15 @@
+{
+  "source": "Google Sheets · Платёжный календарь 2026",
+  "spreadsheet_id": "1ZnOCcGjOGB9MjRRG8-cO1js7CoBSXAdBWfHtFnH99Mw",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1ZnOCcGjOGB9MjRRG8-cO1js7CoBSXAdBWfHtFnH99Mw/edit",
+  "destination": "99 INBOX/Финансы/Автосинхронизация",
+  "state_file": ".mavis-ai/source-state/finance-calendar.json",
+  "exclude_sheets": [
+    "🪧Сatalog",
+    "Отчёт сверки",
+    "Сверка банка",
+    "Банк — реестр",
+    "шаблон!",
+    "Инструкция"
+  ]
+}

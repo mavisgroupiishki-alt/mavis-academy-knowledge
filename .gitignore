@@ -5,6 +5,7 @@
 *.bak
 *.tmp
 *.log
+__pycache__/
 .env
 .env.*
 !.env.example
