@@ -13,6 +13,10 @@ SPEC.loader.exec_module(bitrix_sync)
 
 
 class BitrixCrmSchemaSyncTests(unittest.TestCase):
+    def test_workflow_stages_untracked_snapshots_before_commit(self):
+        workflow = (ROOT / ".github" / "workflows" / "bitrix-crm-schema-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("git status --porcelain", workflow)
+
     def test_rejects_any_webhook_except_the_mavis_portal(self):
         self.assertEqual(
             bitrix_sync.normalise_webhook_url("https://mavisgroup.bitrix24.by/rest/12/read-only-token/"),

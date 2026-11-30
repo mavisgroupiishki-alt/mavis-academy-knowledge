@@ -28,7 +28,7 @@ jobs:
       - name: Commit changed CRM-schema snapshots
         if: ${{ env.BITRIX_READONLY_WEBHOOK != '' }}
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain -- '06 BITRIX24/01 LIVE CRM SCHEMA/Автосинхронизация' .mavis-ai/source-state/bitrix-crm-schema.json)" ]; then
             echo "No Bitrix24 CRM schema changes."
             exit 0
           fi
