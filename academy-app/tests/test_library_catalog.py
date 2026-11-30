@@ -506,7 +506,10 @@ class CourseSourceContractTests(unittest.TestCase):
         source = (server.ROOT / "manager-library.js").read_text(encoding="utf-8")
         snapshots = sorted((project / "99 INBOX" / "РЭКС").rglob("*.md"))
 
-        self.assertEqual(len(snapshots), 29)
+        # The hand-curated 29 snapshots may be supplemented by the scheduled
+        # Drive mirror. Both collections remain assistant-only.
+        self.assertGreaterEqual(len(snapshots), 29)
+        self.assertGreaterEqual(len(list((project / "99 INBOX" / "РЭКС" / "Автосинхронизация").rglob("*.md"))), 1)
         self.assertNotIn("99 INBOX/РЭКС/", source)
         searchable_paths = set(server.knowledge_paths())
         for snapshot in snapshots:

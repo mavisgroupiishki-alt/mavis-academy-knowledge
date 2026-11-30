@@ -1,0 +1,16 @@
+{
+  "source": "Google Drive · РЭКС",
+  "folder_id": "1EMsLHo6iAIjiKLKVM99GzkGQ_NGm6WRp",
+  "destination": "99 INBOX/РЭКС/Автосинхронизация",
+  "state_file": ".mavis-ai/source-state/rex-drive.json",
+  "include_mime_types": [
+    "application/vnd.google-apps.document",
+    "application/vnd.google-apps.spreadsheet",
+    "application/vnd.google-apps.presentation",
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "text/plain",
+    "text/markdown"
+  ]
+}
