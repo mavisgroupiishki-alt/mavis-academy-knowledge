@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Synchronise the approved payment calendar into assistant-only Mavis sources.
+"""Synchronise the approved payment calendar into context-only Mavis sources.
 
 The original Google Sheet is never changed.  Each included tab becomes a
-separate Markdown snapshot, which keeps finance answers precise and lets the
-assistant refresh only the tab that actually changed.  Raw bank registers and
-reconciliation tabs are intentionally excluded from the AI context.
+separate Markdown snapshot for the company context. Raw bank registers and
+reconciliation tabs are intentionally excluded from every AI context.
 """
 
 from __future__ import annotations
@@ -22,7 +21,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / "sources" / "finance-calendar.json"
-SNAPSHOT_FORMAT_VERSION = "1"
+SNAPSHOT_FORMAT_VERSION = "2"
 MAX_SNAPSHOT_CHARS = 900_000
 EMAIL_PATTERN = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
 PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+?375|8)\s*(?:\(?\d{2}\)?[\s-]*)\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\d)")
@@ -104,12 +103,13 @@ def front_matter(config: dict[str, Any], sheet: dict[str, Any], spreadsheet_modi
         "---\n"
         "type: external_source_snapshot\n"
         f"source: {config['source']}\n"
-        "visibility: assistant_only\n"
+        "visibility: context_only\n"
         f"spreadsheet_id: {config['spreadsheet_id']}\n"
         f"sheet_id: {sheet['sheetId']}\n"
         f"sheet_title: {json.dumps(sheet['title'], ensure_ascii=False)}\n"
         f"source_updated_at: {spreadsheet_modified_at}\n"
         f"content_sha256: {digest}\n"
+        f"snapshot_format_version: {SNAPSHOT_FORMAT_VERSION}\n"
         f"snapshot_part: {part}\n"
         f"snapshot_parts_total: {parts_total}\n"
         "sync_managed: true\n"
@@ -186,7 +186,12 @@ def sync(config: dict[str, Any], secret_json: str, dry_run: bool = False) -> dic
         digest = sha256_text(content)
         record = previous.get(sheet_id, {})
         previous_targets = [REPO_ROOT / target for target in record.get("targets", [])]
-        if record.get("sha256") == digest and previous_targets and all(target.is_file() for target in previous_targets):
+        if (
+            record.get("snapshot_format_version") == SNAPSHOT_FORMAT_VERSION
+            and record.get("sha256") == digest
+            and previous_targets
+            and all(target.is_file() for target in previous_targets)
+        ):
             next_sheets[sheet_id] = record
             counts["unchanged"] += 1
             continue
@@ -209,6 +214,7 @@ def sync(config: dict[str, Any], secret_json: str, dry_run: bool = False) -> dic
         next_sheets[sheet_id] = {
             "name": sheet["title"],
             "sha256": digest,
+            "snapshot_format_version": SNAPSHOT_FORMAT_VERSION,
             "source_updated_at": drive_meta.get("modifiedTime", ""),
             "targets": targets,
         }

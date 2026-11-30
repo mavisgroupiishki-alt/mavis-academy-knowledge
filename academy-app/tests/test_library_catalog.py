@@ -519,7 +519,7 @@ class CourseSourceContractTests(unittest.TestCase):
         spk_results = server.search_knowledge_paths("новые правила с 11 марта 2026")
         self.assertIn("99 INBOX/РЭКС/02 Продукты/09 Чек-лист СПК.md", spk_results)
 
-    def test_finance_snapshots_are_assistant_only_not_catalog_tiles(self):
+    def test_finance_snapshots_are_context_only_not_academy_sources(self):
         project = server.ROOT.parent
         finance_root = project / "99 INBOX" / "Финансы" / "Автосинхронизация"
         snapshots = sorted(finance_root.glob("*.md"))
@@ -527,8 +527,8 @@ class CourseSourceContractTests(unittest.TestCase):
         self.assertNotIn("99 INBOX/Финансы/", source)
         searchable_paths = set(server.knowledge_paths())
         for snapshot in snapshots:
-            self.assertIn("visibility: assistant_only", snapshot.read_text(encoding="utf-8"), snapshot)
-            self.assertIn(str(snapshot.relative_to(project)), searchable_paths, snapshot)
+            self.assertIn("visibility: context_only", snapshot.read_text(encoding="utf-8"), snapshot)
+            self.assertNotIn(str(snapshot.relative_to(project)), searchable_paths, snapshot)
 
     def test_every_manager_product_uses_a_dedicated_sales_route(self):
         source = (server.ROOT / "manager-library.js").read_text(encoding="utf-8")

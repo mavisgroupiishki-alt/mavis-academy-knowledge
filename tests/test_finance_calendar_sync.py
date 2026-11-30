@@ -61,6 +61,18 @@ class FinanceCalendarSyncTests(unittest.TestCase):
         self.assertEqual(finance_sync.a1_sheet_reference("07'"), "'07'''")
         self.assertEqual(finance_sync.a1_sheet_reference("11' "), "'11'' '")
 
+    def test_snapshot_is_marked_as_context_only(self):
+        rendered = finance_sync.front_matter(
+            {"source": "test", "spreadsheet_id": "sheet"},
+            {"sheetId": 1, "title": "Отчеты"},
+            "2026-11-30T10:00:00Z",
+            "digest",
+            1,
+            1,
+        )
+        self.assertIn("visibility: context_only", rendered)
+        self.assertIn("snapshot_format_version: 2", rendered)
+
     def test_unchanged_sheet_does_not_rewrite_manifest(self):
         original_root = finance_sync.REPO_ROOT
         config = {
@@ -80,6 +92,7 @@ class FinanceCalendarSyncTests(unittest.TestCase):
             self.assertEqual(first["new"], 1)
             self.assertEqual(second["unchanged"], 1)
             self.assertEqual(manifest.read_text(encoding="utf-8"), first_manifest)
+            self.assertEqual(json.loads(first_manifest)["sheets"]["1"]["snapshot_format_version"], "2")
         finance_sync.REPO_ROOT = original_root
 
 

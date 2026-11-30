@@ -25,8 +25,10 @@ MAX_KNOWLEDGE_DOCUMENT_BYTES = 1_500_000
 MAX_TRAINEE_CURRICULUM_BYTES = 1_500_000
 # `99 INBOX` is deliberately searchable by the assistant while it is being
 # cleaned. It has no catalogue tile, so its materials cannot accidentally
-# appear as a published Academy section.
+# appear as a published Academy section. Context-only sources remain available
+# for company work, but must never enter Academy answers.
 ALLOWED_KNOWLEDGE_PREFIXES = ("02 PRODUCTS/", "03 SALES/", "04 EXPERT/", "06 BITRIX24/", "07 AI & AUTOMATION/", "09 SOP/", "99 INBOX/")
+CONTEXT_ONLY_KNOWLEDGE_PREFIXES = ("99 INBOX/Финансы/",)
 UNSAFE_KNOWLEDGE_TERMS = ("парол", "доступ", "ключ", "token", "secret", "credential")
 SENSITIVE_CONTENT_PATTERNS = (
     re.compile(r"(?i)\b(sk-[a-z0-9_-]{16,}|gsk_[a-z0-9_-]{16,}|cfut_[a-z0-9_-]{16,})\b"),
@@ -112,6 +114,7 @@ def is_safe_knowledge_path(path):
     lower = normalized.lower()
     return (
         normalized.startswith(ALLOWED_KNOWLEDGE_PREFIXES)
+        and not normalized.startswith(CONTEXT_ONLY_KNOWLEDGE_PREFIXES)
         and normalized.endswith(".md")
         and ".." not in normalized
         and "\\" not in normalized

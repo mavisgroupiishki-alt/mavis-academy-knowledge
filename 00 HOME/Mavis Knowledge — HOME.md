@@ -41,6 +41,7 @@
 
 ## Начать работу
 
+- [[00 HOME/Mavis Group — Контекст для ИИ|Контекст Mavis Group для ИИ]]
 - [[00 HOME/Как пользоваться Mavis Knowledge|Как пользоваться базой]]
 - [[07 AI & AUTOMATION/01 AGENTS/Как работать с Mavis AI|Как работать с Mavis AI]]
 - [[06 BITRIX24/00 OVERVIEW/Bitrix24 — Статус импорта 2026-10-12|Статус импорта Bitrix24]]
