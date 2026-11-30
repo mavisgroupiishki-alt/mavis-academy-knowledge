@@ -96,15 +96,17 @@ scope: company_context
 
 ## Карта файлов
 
-| Что нужно | Папка в контексте |
-|---|---|
-| Компания и системы | `01 COMPANY/` |
-| Услуги и требования | `02 PRODUCTS/` |
-| Продажи и кейсы | `03 SALES/` |
-| Экспертный отдел | `04 EXPERT/` |
-| Bitrix24 | `06 BITRIX24/` |
-| Автоматизация и ИИ | `07 AI & AUTOMATION/` |
-| Регламенты | `09 SOP/` |
-| РЭКС и новые материалы | `99 INBOX/РЭКС/` |
-| Финансовый контекст | `99 INBOX/Финансы/Автосинхронизация/` |
+Репозиторий целиком: [Mavis Knowledge](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main).
+
+| Что нужно | Папка в контексте | Открыть |
+|---|---|---|
+| Компания и системы | `01 COMPANY/` | [Компания](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/01%20COMPANY) |
+| Услуги и требования | `02 PRODUCTS/` | [Продукты](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/02%20PRODUCTS) |
+| Продажи и кейсы | `03 SALES/` | [Продажи](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/03%20SALES) |
+| Экспертный отдел | `04 EXPERT/` | [Экспертный отдел](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/04%20EXPERT) |
+| Bitrix24 | `06 BITRIX24/` | [Bitrix24](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/06%20BITRIX24) |
+| Автоматизация и ИИ | `07 AI & AUTOMATION/` | [Автоматизация](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/07%20AI%20%26%20AUTOMATION) |
+| Регламенты | `09 SOP/` | [Регламенты](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/09%20SOP) |
+| РЭКС и новые материалы | `99 INBOX/РЭКС/` | [РЭКС](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/99%20INBOX) |
+| Финансовый контекст | `99 INBOX/Финансы/Автосинхронизация/` | [Финансовые снимки](https://github.com/mavisgroupiishki-alt/mavis-academy-knowledge/tree/main/99%20INBOX) |
 
