@@ -51,6 +51,26 @@ class RexDriveSyncTests(unittest.TestCase):
             self.assertEqual(saved["files"]["file"]["fingerprint"], "old")
         rex_sync.REPO_ROOT = original_root
 
+    def test_unchanged_drive_files_do_not_rewrite_the_manifest(self):
+        original_root = rex_sync.REPO_ROOT
+        with tempfile.TemporaryDirectory() as temporary:
+            rex_sync.REPO_ROOT = Path(temporary)
+            target = rex_sync.REPO_ROOT / "snapshots" / "source.md"
+            target.parent.mkdir(parents=True)
+            target.write_text("verified", encoding="utf-8")
+            item = {"id": "file", "name": "source.txt", "mimeType": "text/plain", "modifiedTime": "same", "drive_path": "РЭКС/source.txt"}
+            fingerprint = f"v{rex_sync.SNAPSHOT_FORMAT_VERSION}:same::source.txt:РЭКС/source.txt"
+            original_manifest = {"source": "test", "folder_id": "folder", "synced_at": "original", "files": {"file": {"fingerprint": fingerprint, "target": "snapshots/source.md"}}}
+            manifest = rex_sync.REPO_ROOT / "state.json"
+            manifest.write_text(json.dumps(original_manifest), encoding="utf-8")
+            config = {"source": "test", "folder_id": "folder", "destination": "snapshots", "state_file": "state.json", "include_mime_types": ["text/plain"]}
+            with patch.object(rex_sync, "google_services", return_value=(object(), object())), patch.object(rex_sync, "walk_folder", return_value=[item]), patch.object(rex_sync, "download_text") as download:
+                result = rex_sync.sync(config, "{}")
+            self.assertEqual(result["unchanged"], 1)
+            download.assert_not_called()
+            self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), original_manifest)
+        rex_sync.REPO_ROOT = original_root
+
 
 if __name__ == "__main__":
     unittest.main()

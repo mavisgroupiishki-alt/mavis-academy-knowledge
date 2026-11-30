@@ -216,7 +216,10 @@ def sync(config: dict[str, Any], secret_json: str, dry_run: bool = False) -> dic
         target = destination / Path(item["drive_path"]).parent / stable_filename(item)
         old_target = REPO_ROOT / record.get("target", "") if record.get("target") else None
         if record.get("fingerprint") == fingerprint and old_target and old_target.is_file():
-            next_files[file_id] = {**record, "seen_at": datetime.now(timezone.utc).isoformat()}
+            # Keep the committed manifest byte-for-byte stable when the source
+            # did not change. Otherwise each scheduled check would create an
+            # empty Git commit merely because a "seen" timestamp changed.
+            next_files[file_id] = record
             counts["unchanged"] += 1
             continue
         try:
@@ -263,7 +266,7 @@ def sync(config: dict[str, Any], secret_json: str, dry_run: bool = False) -> dic
             old_target.unlink()
         counts["deleted"] += 1
 
-    if not dry_run:
+    if not dry_run and any(counts[key] for key in ("new", "updated", "deleted", "skipped")):
         write_json(manifest_path, {"source": config["source"], "folder_id": config["folder_id"], "synced_at": datetime.now(timezone.utc).isoformat(), "files": next_files})
     return counts
 
