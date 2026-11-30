@@ -14,18 +14,19 @@ concurrency:
 
 jobs:
   sync:
-    if: ${{ secrets.BITRIX_READONLY_WEBHOOK != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      BITRIX_READONLY_WEBHOOK: ${{ secrets.BITRIX_READONLY_WEBHOOK }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - name: Update the read-only Bitrix24 CRM schema
-        env:
-          BITRIX_READONLY_WEBHOOK: ${{ secrets.BITRIX_READONLY_WEBHOOK }}
+        if: ${{ env.BITRIX_READONLY_WEBHOOK != '' }}
         run: python scripts/sync_bitrix_crm_schema.py
       - name: Commit changed CRM-schema snapshots
+        if: ${{ env.BITRIX_READONLY_WEBHOOK != '' }}
         run: |
           if git diff --quiet; then
             echo "No Bitrix24 CRM schema changes."
