@@ -1,7 +1,7 @@
 {
   "source": "Google Sheets · Платёжный календарь 2026",
   "spreadsheet_id": "1ZnOCcGjOGB9MjRRG8-cO1js7CoBSXAdBWfHtFnH99Mw",
-  "synced_at": "2026-12-03T11:55:49.258243+00:00",
+  "synced_at": "2026-12-04T08:06:34.755680+00:00",
   "sheets": {
     "1789413303": {
       "name": "Чистая выручка",
@@ -68,18 +68,18 @@
     },
     "748325823": {
       "name": "12' ",
-      "sha256": "ef719f288142ffda9dcdf251b6ecd333439555561ef179281b25a7680b353128",
+      "sha256": "75d79b19d0461149656d07747c401c590275188c57ef823182d203170fb493aa",
       "snapshot_format_version": "2",
-      "source_updated_at": "2026-12-03T11:47:41.568Z",
+      "source_updated_at": "2026-12-04T07:35:53.312Z",
       "targets": [
         "99 INBOX/Финансы/Автосинхронизация/12' — 748325823.md"
       ]
     },
     "2099373870": {
       "name": "Отчеты",
-      "sha256": "81843f036a2d9da515039515b43d5792bed00c8dde827f989099c7a25905f598",
+      "sha256": "67fa129a1748540720dcd1f50fbd095c9771e73cc506c175182caf6d924ee183",
       "snapshot_format_version": "2",
-      "source_updated_at": "2026-12-03T11:47:41.568Z",
+      "source_updated_at": "2026-12-04T07:35:53.312Z",
       "targets": [
         "99 INBOX/Финансы/Автосинхронизация/Отчеты — 2099373870.md"
       ]
