@@ -1,7 +1,7 @@
 {
   "source": "Google Sheets · Платёжный календарь 2026",
   "spreadsheet_id": "1ZnOCcGjOGB9MjRRG8-cO1js7CoBSXAdBWfHtFnH99Mw",
-  "synced_at": "2026-12-09T17:11:31.970162+00:00",
+  "synced_at": "2026-12-10T07:04:23.265759+00:00",
   "sheets": {
     "1789413303": {
       "name": "Чистая выручка",
@@ -68,9 +68,9 @@
     },
     "748325823": {
       "name": "12' ",
-      "sha256": "9eeb7afab33ff34b01eb380efd9c67fe99f3fcdab3c056b2ea3317043961d88f",
+      "sha256": "8c61fbce3ddb412c0a4b13c062ca3cbc02c6981f68cedebe31ff630b953ee6c9",
       "snapshot_format_version": "2",
-      "source_updated_at": "2026-12-09T14:03:44.075Z",
+      "source_updated_at": "2026-12-10T06:17:48.214Z",
       "targets": [
         "99 INBOX/Финансы/Автосинхронизация/12' — 748325823.md"
       ]
