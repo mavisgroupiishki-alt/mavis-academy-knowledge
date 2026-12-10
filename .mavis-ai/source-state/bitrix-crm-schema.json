@@ -1,13 +1,13 @@
 {
   "source": "Bitrix24 · CRM schema",
   "portal": "https://mavisgroup.bitrix24.by",
-  "synced_at": "2026-12-09T15:34:12.271257+00:00",
+  "synced_at": "2026-12-10T23:36:03.093012+00:00",
   "documents": {
     "fields": {
-      "sha256": "715b3e156a3ef387da0564be5506467fbdeae80d4b6a313e7bc8cf391bef129c",
+      "sha256": "a72f9c2e1f7266fb3a577786616d3c854b56f1bf77f92f3f2ecc1aeb40c1cf41",
       "snapshot_format_version": "1",
       "target": "06 BITRIX24/01 LIVE CRM SCHEMA/Автосинхронизация/Поля сделок.md",
-      "source_updated_at": "2026-12-09T15:34:12.271257+00:00"
+      "source_updated_at": "2026-12-10T23:36:03.093012+00:00"
     },
     "pipelines": {
       "sha256": "97858dbdf79f4c07caa94b2043c4d8326b49f6a76b643f9a47c19fb9fbe386fa",
